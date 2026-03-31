@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Generator | Course Template</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --primary:#2563eb;--primary-light:#dbeafe;--primary-dark:#1e40af;
+  --accent:#7c3aed;--accent-light:#ede9fe;
+  --success:#059669;--success-light:#d1fae5;
+  --warning:#d97706;--warning-light:#fef3c7;
+  --danger:#dc2626;--danger-light:#fee2e2;
+  --bg:#f8fafc;--card:#ffffff;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0;
+  --radius:14px;--shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg:0 10px 25px rgba(0,0,0,0.08);
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:1000;padding:0.6rem 1.5rem;display:flex;align-items:center;gap:1.5rem;font-size:0.9rem;}
+nav a{text-decoration:none;color:var(--text-muted);font-weight:500;transition:color 0.2s;}
+nav a:hover{color:var(--primary);}
+nav .brand{font-weight:800;color:var(--primary);font-size:1.05rem;letter-spacing:-0.02em;}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 35%,#3b82f6 65%,#7c3aed 100%);
+  color:#fff;padding:3.5rem 2rem 3rem;text-align:center;margin-top:48px;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 20% 50%,rgba(59,130,246,0.15) 0%,transparent 70%),radial-gradient(ellipse 500px 350px at 80% 40%,rgba(124,58,237,0.15) 0%,transparent 70%);}
+.hero-inner{position:relative;z-index:2;max-width:800px;margin:0 auto;}
+.hero h1{font-size:2.6rem;font-weight:800;margin-bottom:0.5rem;letter-spacing:-0.02em;}
+.hero .subtitle{font-size:1.1rem;opacity:0.85;max-width:600px;margin:0 auto;}
+.hero .icon-row{font-size:2.5rem;margin-bottom:1rem;}
+
+/* Container */
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem;}
+
+/* Section */
+.section{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:2rem;margin-bottom:1.5rem;}
+.section h2{font-size:1.4rem;color:var(--text);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;}
+.section p.desc{color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;}
+
+/* Chapter selector */
+.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+@media(max-width:600px){.chapter-grid{grid-template-columns:1fr;}}
+
+.chapter-card{
+  border:2px solid var(--border);border-radius:12px;padding:1.2rem;cursor:pointer;
+  transition:all 0.25s;position:relative;user-select:none;
+}
+.chapter-card:hover{border-color:var(--primary);background:var(--primary-light);}
+.chapter-card.selected{border-color:var(--primary);background:var(--primary-light);box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
+.chapter-card .ch-badge{
+  display:inline-block;padding:0.15rem 0.6rem;border-radius:6px;font-size:0.75rem;
+  font-weight:700;color:#fff;margin-bottom:0.5rem;
+}
+.chapter-card h3{font-size:1.05rem;margin-bottom:0.3rem;}
+.chapter-card .topics{font-size:0.82rem;color:var(--text-muted);line-height:1.5;}
+.chapter-card .check-icon{
+  position:absolute;top:0.8rem;right:0.8rem;width:24px;height:24px;border-radius:50%;
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;font-size:0.8rem;
+}
+.chapter-card.selected .check-icon{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+/* Generate button */
+.generate-btn{
+  display:block;width:100%;padding:1rem;background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;border:none;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;
+  transition:all 0.3s;box-shadow:0 4px 15px rgba(37,99,235,0.3);
+}
+.generate-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,0.4);}
+.generate-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* Exam area */
+#exam-area{display:none;}
+.exam-header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;
+  border-radius:var(--radius);padding:1.5rem 2rem;margin-bottom:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.exam-header h2{color:#fff;margin:0;font-size:1.3rem;}
+.exam-header .exam-info{display:flex;gap:1.5rem;font-size:0.9rem;opacity:0.9;}
+.exam-header .exam-info span{display:flex;align-items:center;gap:0.3rem;}
+.exam-actions{display:flex;gap:0.75rem;}
+.exam-actions button{
+  padding:0.5rem 1.2rem;border-radius:8px;font-weight:600;font-size:0.85rem;
+  cursor:pointer;transition:all 0.2s;border:none;
+}
+.btn-new{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);}
+.btn-new:hover{background:rgba(255,255,255,0.25);}
+.btn-print{background:#fff;color:var(--primary);}
+.btn-print:hover{background:#dbeafe;}
+.btn-reveal-all{background:var(--success);color:#fff;}
+.btn-reveal-all:hover{background:#047857;}
+
+/* Question card */
+.question-card{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--border);
+  box-shadow:var(--shadow);margin-bottom:1.25rem;overflow:hidden;
+}
+.question-header{
+  padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;
+  border-bottom:1px solid var(--border);background:#fafbfc;
+}
+.q-number{
+  width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:0.95rem;color:#fff;flex-shrink:0;
+}
+.q-mc .q-number{background:var(--accent);}
+.q-free .q-number{background:var(--primary);}
+.q-tags{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.q-tag{
+  padding:0.15rem 0.6rem;border-radius:6px;font-size:0.72rem;font-weight:600;
+}
+.q-tag.ch1{background:#d1fae5;color:#059669;}
+.q-tag.ch2{background:#dbeafe;color:#2563eb;}
+.q-tag.ch3{background:#fef3c7;color:#d97706;}
+.q-tag.ch4{background:#ede9fe;color:#7c3aed;}
+.q-tag.mc{background:#fce7f3;color:#db2777;}
+.q-tag.free{background:#e0e7ff;color:#4338ca;}
+
+.question-body{padding:1.5rem;}
+.question-body .statement{font-size:1.05rem;line-height:1.7;margin-bottom:1rem;}
+
+/* MC choices */
+.mc-choices{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem;}
+.mc-choice{
+  display:flex;align-items:flex-start;gap:0.75rem;padding:0.8rem 1rem;border:2px solid var(--border);
+  border-radius:10px;cursor:pointer;transition:all 0.2s;
+}
+.mc-choice:hover{border-color:var(--accent);background:var(--accent-light);}
+.mc-choice.selected{border-color:var(--accent);background:var(--accent-light);}
+.mc-choice.correct{border-color:var(--success);background:var(--success-light);}
+.mc-choice.incorrect{border-color:var(--danger);background:var(--danger-light);}
+.mc-letter{
+  width:28px;height:28px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:0.85rem;flex-shrink:0;transition:all 0.2s;
+}
+.mc-choice.selected .mc-letter{border-color:var(--accent);background:var(--accent);color:#fff;}
+.mc-choice.correct .mc-letter{border-color:var(--success);background:var(--success);color:#fff;}
+.mc-choice.incorrect .mc-letter{border-color:var(--danger);background:var(--danger);color:#fff;}
+
+/* Solution reveal */
+.solution-toggle{
+  display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1rem;
+  background:var(--primary-light);color:var(--primary);border:1px solid var(--primary);
+  border-radius:8px;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all 0.2s;
+}
+.solution-toggle:hover{background:var(--primary);color:#fff;}
+
+.solution-content{
+  display:none;margin-top:1rem;padding:1.25rem;border-radius:10px;
+  background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:1px solid #bbf7d0;
+}
+.solution-content.visible{display:block;}
+.solution-content h4{color:var(--success);margin-bottom:0.75rem;font-size:0.95rem;}
+.solution-content .step{margin-bottom:0.75rem;padding-left:1rem;border-left:3px solid #86efac;}
+.solution-content .step strong{color:var(--success);display:block;margin-bottom:0.2rem;font-size:0.85rem;}
+.solution-content .final-answer{
+  padding:0.75rem 1rem;background:white;border-radius:8px;border:2px solid var(--success);
+  margin-top:0.75rem;font-weight:600;text-align:center;
+}
+
+/* Check button */
+.check-btn{
+  padding:0.5rem 1.2rem;background:var(--accent);color:#fff;border:none;border-radius:8px;
+  font-weight:600;font-size:0.85rem;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;
+}
+.check-btn:hover{background:#6d28d9;}
+.check-btn:disabled{opacity:0.5;cursor:not-allowed;}
+
+.mc-result{
+  margin-top:0.75rem;padding:0.75rem 1rem;border-radius:8px;font-weight:600;font-size:0.9rem;display:none;
+}
+.mc-result.correct{display:block;background:var(--success-light);color:var(--success);}
+.mc-result.incorrect{display:block;background:var(--danger-light);color:var(--danger);}
+
+/* Score summary */
+.score-summary{
+  background:var(--card);border-radius:var(--radius);border:2px solid var(--success);
+  padding:2rem;text-align:center;margin-top:1.5rem;display:none;
+}
+.score-summary h3{font-size:1.3rem;margin-bottom:0.5rem;}
+.score-circle{
+  width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:1rem auto;font-size:2rem;font-weight:800;color:#fff;
+}
+.score-circle.high{background:var(--success);}
+.score-circle.mid{background:var(--warning);}
+.score-circle.low{background:var(--danger);}
+.score-detail{font-size:0.95rem;color:var(--text-muted);}
+
+/* Print */
+@media print{
+  nav,.hero,.section:first-of-type,.exam-actions,.solution-toggle,.check-btn,.btn-new,.btn-print,.btn-reveal-all,.mc-result,.score-summary{display:none!important;}
+  body{background:#fff;}
+  .question-card{break-inside:avoid;border:1px solid #ccc;box-shadow:none;margin-bottom:1.5rem;}
+  .exam-header{background:#1e293b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #exam-area{display:block!important;}
+  .mc-choice{cursor:default;}
+  .mc-choice.selected,.mc-choice.correct,.mc-choice.incorrect{border-color:#e2e8f0;background:white;}
+  .solution-content{display:none!important;}
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;}
+  .exam-header{flex-direction:column;text-align:center;}
+  .container{padding:1rem;}
+}
+</style>
+<script src="course.js"></script>
+<script src="course-config.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">COURSE.brandName</a>
+  <a href="index.html">Home</a>
+  <a href="#" style="color:var(--accent);font-weight:700;">Exam Generator</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="icon-row">📝</div>
+    <h1>Practice Exam Generator</h1>
+    <p class="subtitle">Select your chapters, generate a randomized 5-question practice exam with a mix of multiple choice and free-response problems. Each exam is unique!</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Chapter Selection -->
+  <div class="section" id="setup-section">
+    <h2>📚 Select Chapters</h2>
+    <p class="desc">Choose which chapters to include in your practice exam. Select at least one.</p>
+
+    <div class="chapter-grid" id="chapter-grid">
+      <!-- CUSTOMIZE: Chapters dynamically populated from COURSE.examChapters -->
+    </div>
+
+    <button class="generate-btn" id="generate-btn" onclick="generateExam()" disabled>
+      🎲 Generate Practice Exam
+    </button>
+  </div>
+
+  <!-- Exam Area -->
+  <div id="exam-area">
+    <div class="exam-header">
+      <div>
+        <h2>📋 Practice Exam</h2>
+        <div class="exam-info">
+          <span id="exam-chapters-label"></span>
+          <span>|</span>
+          <span id="exam-count-label"></span>
+        </div>
+      </div>
+      <div class="exam-actions">
+        <button class="btn-new" onclick="backToSetup()">← New Exam</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Print</button>
+        <button class="btn-reveal-all" onclick="revealAllSolutions()">👁️ Reveal All</button>
+      </div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="score-summary" id="score-summary">
+      <h3>Exam Complete!</h3>
+      <div class="score-circle" id="score-circle">--</div>
+      <p id="score-text" style="font-size:1.1rem;font-weight:600;margin:0.5rem 0;"></p>
+      <p class="score-detail" id="score-detail"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+// ========== SAMPLE PROBLEMS DATABASE ==========
+// Add more problems by following this format:
+// { type: "mc" or "free", chapter: "ch1", statement: "Problem text with math",
+//   choices: [...], correct: "A", explanation: "Why this answer", solution: "..." }
+// CUSTOMIZE: Replace with your own problems
+
+const PROBLEMS = [
+  // Chapter 1 - Multiple Choice
+  {
+    type: "mc",
+    chapter: "ch1",
+    statement: "Solve the equation $x^2 + 3x + 2 = 0$.",
+    choices: ["$x = -1, -2$", "$x = 1, 2$", "$x = -1, 2$", "$x = 1, -2$"],
+    correct: "A",
+    explanation: "Factoring: $(x+1)(x+2) = 0$ gives $x = -1$ or $x = -2$."
+  },
+  {
+    type: "mc",
+    chapter: "ch1",
+    statement: "What is the derivative of $f(x) = 3x^2 + 2x + 1$?",
+    choices: ["$6x + 2$", "$6x + 1$", "$3x + 2$", "$9x^2 + 2x$"],
+    correct: "A",
+    explanation: "Using power rule: $\\frac{d}{dx}[3x^2] = 6x$, $\\frac{d}{dx}[2x] = 2$, and the constant term vanishes."
+  },
+  {
+    type: "free",
+    chapter: "ch1",
+    statement: "Integrate: $\\int 2x \\, dx$",
+    solution: "Using the power rule for integration: $\\int 2x \\, dx = 2 \\cdot \\frac{x^2}{2} + C = x^2 + C$"
+  },
+
+  // Chapter 2 - Multiple Choice
+  {
+    type: "mc",
+    chapter: "ch2",
+    statement: "What is $\\lim_{x \\to 2} (x^2 + 3)$?",
+    choices: ["7", "8", "9", "10"],
+    correct: "A",
+    explanation: "Substitute: $(2)^2 + 3 = 4 + 3 = 7$."
+  },
+  {
+    type: "free",
+    chapter: "ch2",
+    statement: "Find the critical points of $f(x) = x^3 - 3x^2 + 2$.",
+    solution: "Find $f'(x) = 3x^2 - 6x = 3x(x - 2)$. Set $f'(x) = 0$ to get critical points: $x = 0$ and $x = 2$."
+  },
+
+  // Chapter 3 - Multiple Choice
+  {
+    type: "mc",
+    chapter: "ch3",
+    statement: "What is the distance between points $(0, 0)$ and $(3, 4)$?",
+    choices: ["5", "6", "7", "8"],
+    correct: "A",
+    explanation: "Distance = $\\sqrt{(3-0)^2 + (4-0)^2} = \\sqrt{9+16} = \\sqrt{25} = 5$."
+  },
+  {
+    type: "free",
+    chapter: "ch3",
+    statement: "Find the slope of the line passing through $(1, 2)$ and $(3, 6)$.",
+    solution: "Slope = $\\frac{6 - 2}{3 - 1} = \\frac{4}{2} = 2$."
+  }
+];
+
+// ========== STATE MANAGEMENT ==========
+
+let selectedChapters = new Set();
+let currentExam = null;
+let examAnswers = {};
+
+// ========== INITIALIZATION ==========
+
+document.addEventListener('DOMContentLoaded', function() {
+  initKaTeX();
+  buildChapterGrid();
+});
+
+function buildChapterGrid() {
+  if (typeof COURSE === 'undefined' || !COURSE.examChapters) return;
+
+  const grid = document.getElementById('chapter-grid');
+  grid.innerHTML = '';
+
+  COURSE.examChapters.forEach(ch => {
+    const card = document.createElement('div');
+    card.className = 'chapter-card';
+    card.setAttribute('data-ch', ch.ch || ch.id);
+    card.innerHTML = `
+      <div class="check-icon"></div>
+      <span class="ch-badge" style="background:${ch.color};">${ch.badge || ch.name}</span>
+      <h3>${ch.title || ch.name}</h3>
+      <div class="topics">${ch.topics}</div>
+    `;
+    card.onclick = function() { toggleChapter(this); };
+    grid.appendChild(card);
+  });
+}
+
+function toggleChapter(card) {
+  card.classList.toggle('selected');
+  const ch = card.getAttribute('data-ch');
+  if (card.classList.contains('selected')) {
+    selectedChapters.add(ch);
+  } else {
+    selectedChapters.delete(ch);
+  }
+  document.getElementById('generate-btn').disabled = selectedChapters.size === 0;
+}
+
+// ========== EXAM GENERATION ==========
+
+function generateExam() {
+  if (selectedChapters.size === 0) return;
+
+  // Filter problems by selected chapters
+  const validProblems = PROBLEMS.filter(p => selectedChapters.has(p.chapter));
+
+  if (validProblems.length < 5) {
+    alert('Not enough problems in selected chapters. Need at least 5.');
+    return;
+  }
+
+  // Shuffle and pick 5
+  const shuffled = shuffle(validProblems);
+  currentExam = shuffled.slice(0, 5);
+  examAnswers = {};
+
+  renderExam();
+  document.getElementById('setup-section').style.display = 'none';
+  document.getElementById('exam-area').style.display = 'block';
+}
+
+function renderExam() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  const chapterLabels = Array.from(selectedChapters).join(', ');
+  document.getElementById('exam-chapters-label').textContent = `Chapters: ${chapterLabels}`;
+  document.getElementById('exam-count-label').textContent = `${currentExam.length} Questions`;
+
+  currentExam.forEach((problem, idx) => {
+    const qCard = document.createElement('div');
+    qCard.className = `question-card q-${problem.type}`;
+    qCard.id = `question-${idx}`;
+
+    const qNum = idx + 1;
+    const qTag = `<span class="q-tag ${problem.chapter}">${problem.chapter.toUpperCase()}</span>`;
+    const typeTag = `<span class="q-tag ${problem.type}">${problem.type === 'mc' ? 'Multiple Choice' : 'Free Response'}</span>`;
+
+    let body = `<div class="statement">${problem.statement}</div>`;
+
+    if (problem.type === 'mc') {
+      body += `<ul class="mc-choices">`;
+      'ABCD'.split('').forEach((letter, i) => {
+        body += `
+          <li class="mc-choice" onclick="selectChoice(${idx}, '${letter}')">
+            <div class="mc-letter">${letter}</div>
+            <div>${problem.choices[i]}</div>
+          </li>
+        `;
+      });
+      body += `</ul>`;
+      body += `<button class="check-btn" onclick="checkMC(${idx})">Check Answer</button>`;
+      body += `<div class="mc-result" id="mc-result-${idx}"></div>`;
+    } else {
+      body += `<button class="solution-toggle" onclick="revealSolution(${idx})">Reveal Solution</button>`;
+      body += `<div class="solution-content" id="solution-${idx}">`;
+      body += `<h4>Solution</h4>`;
+      body += `<div class="step">${problem.solution}</div>`;
+      body += `</div>`;
+    }
+
+    body += `<button class="solution-toggle" style="margin-left:0.5rem;" onclick="revealExplanation(${idx})">Explanation</button>`;
+    body += `<div class="solution-content" id="explanation-${idx}">`;
+    body += `<h4>Explanation</h4>`;
+    body += `<div class="step">${problem.explanation || 'Explanation to be added.'}</div>`;
+    body += `</div>`;
+
+    qCard.innerHTML = `
+      <div class="question-header">
+        <div class="q-number">${qNum}</div>
+        <div class="q-tags">${qTag}${typeTag}</div>
+      </div>
+      <div class="question-body">${body}</div>
+    `;
+
+    container.appendChild(qCard);
+  });
+
+  initKaTeX();
+}
+
+// ========== INTERACTION HANDLERS ==========
+
+function selectChoice(qIdx, letter) {
+  const choices = document.querySelectorAll(`#question-${qIdx} .mc-choice`);
+  choices.forEach(c => c.classList.remove('selected'));
+  choices['ABCD'.indexOf(letter)].classList.add('selected');
+  examAnswers[qIdx] = letter;
+}
+
+function checkMC(qIdx) {
+  const selected = examAnswers[qIdx];
+  if (!selected) {
+    alert('Please select an answer first.');
+    return;
+  }
+
+  const correct = currentExam[qIdx].correct;
+  const resultDiv = document.getElementById(`mc-result-${qIdx}`);
+
+  const choices = document.querySelectorAll(`#question-${qIdx} .mc-choice`);
+  const selectedIdx = 'ABCD'.indexOf(selected);
+  const correctIdx = 'ABCD'.indexOf(correct);
+
+  if (selected === correct) {
+    choices[selectedIdx].classList.add('correct');
+    choices[selectedIdx].classList.remove('selected');
+    resultDiv.className = 'mc-result correct';
+    resultDiv.textContent = '✓ Correct!';
+  } else {
+    choices[selectedIdx].classList.add('incorrect');
+    choices[selectedIdx].classList.remove('selected');
+    choices[correctIdx].classList.add('correct');
+    resultDiv.className = 'mc-result incorrect';
+    resultDiv.textContent = '✗ Incorrect. The correct answer is ' + correct + '.';
+  }
+}
+
+function revealSolution(qIdx) {
+  const div = document.getElementById(`solution-${qIdx}`);
+  div.classList.toggle('visible');
+  if (div.classList.contains('visible')) {
+    initKaTeX(div);
+  }
+}
+
+function revealExplanation(qIdx) {
+  const div = document.getElementById(`explanation-${qIdx}`);
+  div.classList.toggle('visible');
+  if (div.classList.contains('visible')) {
+    initKaTeX(div);
+  }
+}
+
+function revealAllSolutions() {
+  currentExam.forEach((_, idx) => {
+    const solDiv = document.getElementById(`solution-${idx}`);
+    const expDiv = document.getElementById(`explanation-${idx}`);
+    if (solDiv) {
+      solDiv.classList.add('visible');
+      initKaTeX(solDiv);
+    }
+    if (expDiv) {
+      expDiv.classList.add('visible');
+      initKaTeX(expDiv);
+    }
+  });
+}
+
+function backToSetup() {
+  document.getElementById('setup-section').style.display = 'block';
+  document.getElementById('exam-area').style.display = 'none';
+  selectedChapters.clear();
+  document.querySelectorAll('.chapter-card').forEach(card => card.classList.remove('selected'));
+  document.getElementById('generate-btn').disabled = true;
+  currentExam = null;
+  examAnswers = {};
+}
+
+</script>
+
+</body>
+</html>

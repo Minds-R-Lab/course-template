@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter Title | Course Template</title>
+
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+    <!-- Plotly for Interactive Plots -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        main {
+            max-width: 960px;
+            margin: 80px auto 2rem;
+            padding: 0 1.5rem;
+        }
+
+        .objectives {
+            list-style: none;
+        }
+
+        .objectives li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.6rem;
+        }
+
+        .objectives li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .example-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 1.2rem 0;
+            overflow: hidden;
+        }
+
+        .example-header {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            color: white;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .example-header:hover {
+            background: linear-gradient(135deg, #6d28d9, #5b21b6);
+        }
+
+        .example-content {
+            display: none;
+        }
+
+        .example-content.active {
+            display: block;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            background: white;
+        }
+
+        .toggle-icon {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .example-header .toggle-icon {
+            transform: rotate(0deg);
+        }
+
+        .example-header.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .solution-step {
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .plot-container {
+            margin: 2rem 0;
+            min-height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+
+    <script src="course.js"></script>
+    <script src="course-config.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo"><a href="index.html" style="text-decoration:none;color:var(--primary);">COURSE.brandName</a></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="chapter-template.html" class="active">Chapter Name</a>
+            <span style="color:var(--border);margin:0 0.25rem;">|</span>
+            <a href="#intro">Intro</a>
+            <a href="#theory">Theory</a>
+            <a href="#method">Method</a>
+            <a href="#examples">Examples</a>
+            <a href="#visualizer">Visualizer</a>
+            <a href="#practice">Practice</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Introduction Section -->
+        <section id="intro">
+            <h2>Chapter Title: Topic Name</h2>
+            <p class="subtitle"><!-- CUSTOMIZE: Brief introduction to what students will learn --></p>
+
+            <div class="definition-box">
+                <strong>Learning Objectives</strong>
+                <ul class="objectives">
+                    <!-- CUSTOMIZE: Replace with your learning objectives -->
+                    <li>Understand the fundamental concepts of this topic</li>
+                    <li>Master the key techniques and methods</li>
+                    <li>Apply concepts to solve real-world problems</li>
+                    <li>Recognize patterns and develop intuition</li>
+                    <li>Connect this topic to broader course concepts</li>
+                </ul>
+            </div>
+
+            <h3>What is This Topic?</h3>
+            <p><!-- CUSTOMIZE: Replace with your topic definition and context --></p>
+
+            <div class="theorem-box">
+                <strong>Definition</strong>
+                <p><!-- CUSTOMIZE: Provide the formal definition with math notation -->
+                   The general concept can be expressed as:
+                   $$\text{Formula} = \text{Key Components}$$
+                </p>
+            </div>
+
+            <h3>Key Concepts and Motivation</h3>
+            <p><!-- CUSTOMIZE: Explain why this topic matters and where it appears --></p>
+            <ul>
+                <!-- CUSTOMIZE: Add 3-5 key concepts or applications -->
+                <li><strong>Application 1:</strong> Real-world use case</li>
+                <li><strong>Application 2:</strong> Engineering application</li>
+                <li><strong>Application 3:</strong> Physical phenomenon</li>
+            </ul>
+        </section>
+
+        <!-- Theory Section -->
+        <section id="theory">
+            <h2>Mathematical Theory</h2>
+
+            <h3>Core Principles</h3>
+            <p><!-- CUSTOMIZE: Explain the mathematical foundations --></p>
+
+            <ol class="step-list">
+                <li><!-- CUSTOMIZE: First principle --></li>
+                <li><!-- CUSTOMIZE: Second principle --></li>
+                <li><!-- CUSTOMIZE: Third principle --></li>
+            </ol>
+
+            <p>This leads us to the main theorem:</p>
+
+            <div class="theorem-box">
+                <strong>Theorem: [Theorem Name]</strong>
+                <p><!-- CUSTOMIZE: State the theorem formally -->
+                   If [conditions], then [conclusion].
+                </p>
+                <p style="margin-top: 0.5rem; font-style: italic;">
+                   <!-- CUSTOMIZE: Optional: Add intuitive explanation -->
+                   This means that...
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Important Caveat</strong>
+                <!-- CUSTOMIZE: Explain common misconceptions or edge cases -->
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Helpful Insight</strong>
+                <!-- CUSTOMIZE: Provide a practical tip or memory aid -->
+            </div>
+
+            <h3>Geometric Interpretation</h3>
+            <p><!-- CUSTOMIZE: Explain the visual/geometric meaning --></p>
+        </section>
+
+        <!-- Method Section -->
+        <section id="method">
+            <h2>Step-by-Step Solution Method</h2>
+
+            <p>Follow these steps to solve problems of this type:</p>
+
+            <ol class="step-list">
+                <li>
+                    <strong>Identify the problem type:</strong>
+                    <!-- CUSTOMIZE: Explain what to look for -->
+                </li>
+                <li>
+                    <strong>Set up:</strong>
+                    <!-- CUSTOMIZE: What setup is needed -->
+                </li>
+                <li>
+                    <strong>Apply the technique:</strong>
+                    <!-- CUSTOMIZE: The main method -->
+                </li>
+                <li>
+                    <strong>Simplify:</strong>
+                    <!-- CUSTOMIZE: Simplification steps -->
+                </li>
+                <li>
+                    <strong>Verify:</strong>
+                    <!-- CUSTOMIZE: How to check the answer -->
+                </li>
+            </ol>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="examples">
+            <h2>Worked Examples</h2>
+
+            <!-- Example 1 -->
+            <div class="example-item">
+                <div class="example-header" onclick="toggleCollapsible(this)">
+                    <span>Example 1: <!-- CUSTOMIZE: Brief description --></span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="example-content">
+                    <h4>Problem</h4>
+                    <p><!-- CUSTOMIZE: State the problem clearly --></p>
+                    <!-- CUSTOMIZE: Include math using KaTeX: $...$ for inline, $$...$$ for display -->
+                    $$\text{Problem Statement}$$
+
+                    <h4>Solution</h4>
+                    <p><strong>Step 1: Initial approach</strong></p>
+                    <p><!-- CUSTOMIZE: First step --></p>
+
+                    <p><strong>Step 2: Continue</strong></p>
+                    <p><!-- CUSTOMIZE: Second step --></p>
+
+                    <p><strong>Final Answer:</strong></p>
+                    $$\boxed{\text{Answer}}$$
+
+                    <div class="tip-box">
+                        <strong>Note:</strong> <!-- CUSTOMIZE: Key observation or insight -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example 2 -->
+            <div class="example-item">
+                <div class="example-header" onclick="toggleCollapsible(this)">
+                    <span>Example 2: <!-- CUSTOMIZE: Brief description --></span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="example-content">
+                    <h4>Problem</h4>
+                    <p><!-- CUSTOMIZE: Problem statement --></p>
+
+                    <h4>Solution</h4>
+                    <p><!-- CUSTOMIZE: Solution steps --></p>
+
+                    <p><strong>Final Answer:</strong></p>
+                    $$\boxed{\text{Answer}}$$
+                </div>
+            </div>
+
+            <!-- Example 3 -->
+            <div class="example-item">
+                <div class="example-header" onclick="toggleCollapsible(this)">
+                    <span>Example 3: <!-- CUSTOMIZE: Brief description --></span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="example-content">
+                    <h4>Problem</h4>
+                    <p><!-- CUSTOMIZE: Problem statement --></p>
+
+                    <h4>Solution</h4>
+                    <p><!-- CUSTOMIZE: Solution steps --></p>
+
+                    <p><strong>Final Answer:</strong></p>
+                    $$\boxed{\text{Answer}}$$
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualizer Section -->
+        <section id="visualizer">
+            <h2>Interactive Visualization</h2>
+            <p><!-- CUSTOMIZE: Explain what the visualization shows --></p>
+
+            <!-- CUSTOMIZE: Replace with your own Plotly configuration -->
+            <div class="plot-container" id="plotly-chart"></div>
+
+            <script>
+                // Sample Plotly chart: parabola
+                // CUSTOMIZE: Modify or replace with your own data/chart
+                var xValues = [];
+                for (var i = -10; i <= 10; i += 0.1) {
+                    xValues.push(i);
+                }
+                var yValues = xValues.map(function(x) {
+                    return x * x; // y = x^2, CUSTOMIZE: Change function
+                });
+
+                var trace = {
+                    x: xValues,
+                    y: yValues,
+                    type: 'scatter',
+                    mode: 'lines',
+                    line: { color: '#2563eb', width: 3 }
+                };
+
+                var layout = {
+                    title: '<!-- CUSTOMIZE: Chart title -->',
+                    xaxis: { title: '<!-- CUSTOMIZE: X-axis label -->' },
+                    yaxis: { title: '<!-- CUSTOMIZE: Y-axis label -->' },
+                    plot_bgcolor: '#f8fafc',
+                    paper_bgcolor: '#ffffff'
+                };
+
+                Plotly.newPlot('plotly-chart', [trace], layout, { responsive: true });
+            </script>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice">
+            <h2>Practice Problems</h2>
+            <p><!-- CUSTOMIZE: Instructions for practice problems --></p>
+
+            <!-- Practice Problem 1 -->
+            <div class="collapsible">
+                <div class="collapsible-toggle" onclick="toggleCollapsible(this)">
+                    <span>Practice 1: <!-- CUSTOMIZE: Brief problem statement --></span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="collapsible-content">
+                    <h4>Problem</h4>
+                    <p><!-- CUSTOMIZE: Full problem statement --></p>
+
+                    <button class="toggle-btn" onclick="toggleCollapsible(this.nextElementSibling)">
+                        Reveal Answer
+                    </button>
+                    <div class="toggle-content">
+                        <h4>Solution</h4>
+                        <p><!-- CUSTOMIZE: Detailed solution --></p>
+                        $$\boxed{\text{Answer}}$$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Problem 2 -->
+            <div class="collapsible">
+                <div class="collapsible-toggle" onclick="toggleCollapsible(this)">
+                    <span>Practice 2: <!-- CUSTOMIZE: Brief problem statement --></span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="collapsible-content">
+                    <h4>Problem</h4>
+                    <p><!-- CUSTOMIZE: Full problem statement --></p>
+
+                    <button class="toggle-btn" onclick="toggleCollapsible(this.nextElementSibling)">
+                        Reveal Answer
+                    </button>
+                    <div class="toggle-content">
+                        <h4>Solution</h4>
+                        <p><!-- CUSTOMIZE: Detailed solution --></p>
+                        $$\boxed{\text{Answer}}$$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Problem 3 -->
+            <div class="collapsible">
+                <div class="collapsible-toggle" onclick="toggleCollapsible(this)">
+                    <span>Practice 3: <!-- CUSTOMIZE: Brief problem statement --></span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="collapsible-content">
+                    <h4>Problem</h4>
+                    <p><!-- CUSTOMIZE: Full problem statement --></p>
+
+                    <button class="toggle-btn" onclick="toggleCollapsible(this.nextElementSibling)">
+                        Reveal Answer
+                    </button>
+                    <div class="toggle-content">
+                        <h4>Solution</h4>
+                        <p><!-- CUSTOMIZE: Detailed solution --></p>
+                        $$\boxed{\text{Answer}}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <script>
+            // CUSTOMIZE: Read footer from COURSE config or edit directly
+            document.currentScript.parentElement.textContent =
+                (typeof COURSE !== 'undefined' && COURSE.footer) ||
+                'Course Template | Department of Mathematics & Statistics';
+        </script>
+    </footer>
+</body>
+</html>

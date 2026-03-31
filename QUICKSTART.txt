@@ -1,0 +1,218 @@
+================================================================================
+COURSE TEMPLATE QUICKSTART GUIDE
+================================================================================
+
+WHAT YOU HAVE:
+A complete, production-ready template system for building mathematics and 
+engineering course websites. All files follow the design patterns from the 
+DE (Differential Equations) course.
+
+================================================================================
+THE 4 TEMPLATE PAGES
+================================================================================
+
+1. CHAPTER PAGES (chapter-template.html)
+   Purpose: Full chapter lectures with theory, examples, practice
+   Sections: Intro, Theory, Method, Examples, Visualizer, Practice
+   Customization: 20+ CUSTOMIZE comments marking what to edit
+   Use: Copy → Rename → Edit content and math expressions
+
+2. EXAM GENERATOR (exam-generator.html)
+   Purpose: Generate randomized 5-question practice exams
+   Features: Chapter selection, MC questions, free-response, reveal answers
+   Sample Data: ~10 example problems showing format
+   Use: Configure COURSE.examChapters, expand PROBLEMS array
+
+3. VIDEO PAGE (videos.html)
+   Purpose: Host and organize video lectures
+   Features: Video player cards, coming-soon placeholders
+   Use: Replace video src paths, update titles and descriptions
+
+4. WHY STUDY PAGE (why-study.html)
+   Purpose: Motivational overview and real-world applications
+   Sections: Big picture, core concepts, applications, history, outcomes
+   Use: Replace CUSTOMIZE comments with your content
+
+================================================================================
+CONFIGURATION: START HERE
+================================================================================
+
+File: course-config.js
+
+Edit these fields (one time, applies to all pages):
+- COURSE.title = "Your Course Title"
+- COURSE.instructor.name = "Your Name"
+- COURSE.chapters = [ ... ] # Define chapters
+- COURSE.examChapters = [ ... ] # For exam generator
+- COURSE.footer = { ... } # Footer info
+
+================================================================================
+SHARED ASSETS
+================================================================================
+
+styles.css (13 KB)
+- Complete design system with CSS variables
+- 5 content box types: definition, theorem, example, warning, tip
+- Collapsible sections, tables, visualizations, responsive design
+- No modifications needed; customize via course-config.js colors
+
+course.js (4.6 KB)
+- KaTeX math rendering (automatic on page load)
+- Collapsible section toggling with animation
+- RK4 ODE solver for numerical plots
+- Safe math expression evaluator
+- Fisher-Yates shuffle for exam randomization
+
+================================================================================
+QUICK CUSTOMIZATION CHECKLIST
+================================================================================
+
+STEP 1: Edit course-config.js
+[ ] Update COURSE.title, COURSE.instructor, COURSE.code
+[ ] Set theme colors (or keep defaults)
+[ ] Define examChapters for exam generator
+[ ] Update footer information
+
+STEP 2: Create Chapter Pages
+[ ] Copy chapter-template.html → ch1-section.html
+[ ] Find and replace all <!-- CUSTOMIZE: --> comments
+[ ] Add learning objectives, definitions, theorems
+[ ] Include worked examples with KaTeX math
+[ ] Add practice problems
+[ ] Customize Plotly visualization
+[ ] Update navigation links
+
+STEP 3: Populate Exam Generator
+[ ] Edit exam-generator.html
+[ ] Expand PROBLEMS array with your questions
+[ ] Test: Select chapters → Generate exam → Verify display
+
+STEP 4: Add Videos (optional)
+[ ] Edit videos.html
+[ ] Replace video src paths with your file locations
+[ ] Update titles, descriptions, metadata
+
+STEP 5: Customize Why Study Page
+[ ] Edit why-study.html
+[ ] Replace application examples
+[ ] Update timeline with your course history
+[ ] Modify learning outcomes
+
+================================================================================
+KEY DESIGN PATTERNS
+================================================================================
+
+MATH RENDERING (KaTeX):
+- Inline: $x + y = z$
+- Display: $$\int_0^1 f(x)\,dx$$
+- Automatic rendering on page load via course.js
+
+CONTENT BOXES:
+<div class="definition-box">
+  <strong>Title</strong>
+  <p>Content here, with $math$ if needed</p>
+</div>
+
+Also: .theorem-box, .example-box, .warning-box, .tip-box
+
+COLLAPSIBLE SECTIONS:
+<div class="collapsible">
+  <div class="collapsible-toggle" onclick="toggleCollapsible(this)">
+    <span>Click to expand</span>
+    <span class="arrow">→</span>
+  </div>
+  <div class="collapsible-content">
+    Hidden content here
+  </div>
+</div>
+
+PLOTLY CHARTS:
+<div class="plot-container" id="chart-id"></div>
+<script>
+  var trace = { x: [1,2,3], y: [1,4,9], type: 'scatter', mode: 'lines' };
+  var layout = { title: 'My Chart', xaxis: { title: 'x' } };
+  Plotly.newPlot('chart-id', [trace], layout, { responsive: true });
+</script>
+
+================================================================================
+COMMON MATH EXAMPLES
+================================================================================
+
+Equations:
+$$\frac{dy}{dx} = f(x,y)$$
+
+Greek letters:
+$$\alpha, \beta, \gamma, \pi, \sum, \int$$
+
+Matrices:
+$$\begin{bmatrix} a & b \\ c & d \end{bmatrix}$$
+
+Cases:
+$$f(x) = \begin{cases} x^2 & x \geq 0 \\ -x & x < 0 \end{cases}$$
+
+See: https://katex.org/docs/supported.html for full KaTeX reference
+
+================================================================================
+TESTING CHECKLIST
+================================================================================
+
+In Browser:
+[ ] Navigate between pages (check links work)
+[ ] Math renders correctly (equations not showing as plain text)
+[ ] Collapsible sections toggle properly
+[ ] Charts render in visualizer section
+[ ] Exam generator: select chapters → generates exam
+[ ] Responsive design: resize window, check mobile layout
+[ ] Print page: try Ctrl+P or Cmd+P, verify print styles
+
+================================================================================
+FILE LOCATIONS
+================================================================================
+
+/tmp/course-template/
+├── chapter-template.html    ← Copy and customize for each chapter
+├── exam-generator.html       ← Expand PROBLEMS array
+├── videos.html               ← Update video src and metadata
+├── why-study.html            ← Replace CUSTOMIZE sections
+├── course-config.js          ← Central config (edit first!)
+├── course.js                 ← Shared utilities (don't modify)
+├── styles.css                ← Design system (don't modify)
+├── TEMPLATE-README.md        ← Detailed reference
+└── QUICKSTART.txt            ← This file
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Open course-config.js in your editor
+2. Update COURSE.title, instructor, footer
+3. Copy chapter-template.html → ch1-intro.html
+4. Open ch1-intro.html in browser (should display with defaults)
+5. Edit ch1-intro.html: find <!-- CUSTOMIZE: --> comments
+6. Replace placeholders with your content
+7. Test: view in browser, check math rendering
+8. Add more chapters following same pattern
+9. Edit exam-generator.html: add your problems to PROBLEMS array
+10. Edit why-study.html: customize for your course
+
+================================================================================
+SUPPORT & RESOURCES
+================================================================================
+
+KaTeX (Math Rendering):
+https://katex.org/docs/supported.html
+
+Plotly.js (Interactive Charts):
+https://plotly.com/javascript/
+
+CSS Grid Documentation:
+https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout
+
+HTML Color Codes:
+https://htmlcolorcodes.com/
+
+================================================================================
+END OF QUICKSTART
+================================================================================
+
+For detailed information, see: TEMPLATE-README.md
